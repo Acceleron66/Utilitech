@@ -109,21 +109,18 @@ class GuillotineApp(tk.Tk):
 
         self.dashboard_tab = ttk.Frame(self.tabs, padding=18)
         self.files_tab = ttk.Frame(self.tabs, padding=18)
-        self.workshop_tab = ttk.Frame(self.tabs, padding=18)
         self.monitor_tab = ttk.Frame(self.tabs, padding=18)
         self.tools_tab = ttk.Frame(self.tabs, padding=18)
         self.settings_tab = ttk.Frame(self.tabs, padding=18)
 
         self.tabs.add(self.dashboard_tab, text="  Dashboard  ")
         self.tabs.add(self.files_tab, text="  Files  ")
-        self.tabs.add(self.workshop_tab, text="  Workshop  ")
         self.tabs.add(self.monitor_tab, text="  Monitor  ")
         self.tabs.add(self.tools_tab, text="  Tools  ")
         self.tabs.add(self.settings_tab, text="  About  ")
 
         self._build_dashboard()
         self._build_files()
-        self._build_workshop()
         self._build_monitor()
         self._build_tools()
         self._build_settings()
@@ -197,30 +194,6 @@ class GuillotineApp(tk.Tk):
         ttk.Label(self.files_tab, text="Double-click a folder to open it.",
                   style="Muted.TLabel").pack(anchor="w", pady=(8, 0))
 
-    def _build_workshop(self):
-        ttk.Label(self.workshop_tab, text="Workshop",
-                  font=("DejaVu Sans", 17, "bold")).pack(anchor="w")
-        ttk.Label(self.workshop_tab,
-                  text="Your projects and development workspace.",
-                  style="Muted.TLabel").pack(anchor="w", pady=(3, 18))
-        card = ttk.Frame(self.workshop_tab, style="Panel.TFrame", padding=18)
-        card.pack(fill="x")
-        ttk.Label(card, text="PROJECT WORKSPACE", style="Heading.TLabel").pack(anchor="w")
-        self.project_path = tk.StringVar(value=str(Path.home() / "projects"))
-        pathrow = ttk.Frame(card, style="Panel.TFrame")
-        pathrow.pack(fill="x", pady=(14, 8))
-        ttk.Entry(pathrow, textvariable=self.project_path).pack(side="left", fill="x", expand=True)
-        ttk.Button(pathrow, text="Browse…", command=self.choose_project_folder).pack(side="left", padx=(8, 0))
-        ttk.Button(card, text="Open workspace",
-                   style="Accent.TButton", command=self.open_project_folder).pack(anchor="w", pady=(8, 0))
-
-        info = ttk.Frame(self.workshop_tab, style="Panel.TFrame", padding=18)
-        info.pack(fill="x", pady=14)
-        ttk.Label(info, text="CITRUS DEVELOPMENT NOTE", style="Heading.TLabel").pack(anchor="w")
-        ttk.Label(info, text="Keep source code in your home directory and install stable "
-                             "applications under /opt/citrus. This keeps development files "
-                             "separate from the installed system.",
-                  style="Panel.TLabel", wraplength=800, justify="left").pack(anchor="w", pady=(10, 0))
 
     def _build_monitor(self):
         ttk.Label(self.monitor_tab, text="Hardware monitor",
