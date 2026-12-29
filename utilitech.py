@@ -18,7 +18,7 @@ except ImportError:
     psutil = None
 
 
-APP_NAME = "Ultima"
+APP_NAME = "Utilitech"
 VERSION = "0.1.0"
 ACCENT = "#f4a62a"
 BG = "#101419"
@@ -95,7 +95,7 @@ class GuillotineApp(tk.Tk):
         header.pack(fill="x")
         left = tk.Frame(header, bg=BG)
         left.pack(side="left", fill="x", expand=True)
-        tk.Label(left, text=" Ultima", bg=BG, fg=ACCENT,
+        tk.Label(left, text=" Utilitech", bg=BG, fg=ACCENT,
                  font=("DejaVu Sans", 21, "bold")).pack(anchor="w")
         tk.Label(left, text="SYSTEM CONSOLE",
                  bg=BG, fg=MUTED, font=("DejaVu Sans", 9)).pack(anchor="w")
@@ -270,7 +270,7 @@ class GuillotineApp(tk.Tk):
                              "This is for viewing stuff on your computer, a bit like the task manager. "
                              "You have to admit this is awesome.",
                   style="Panel.TLabel", justify="left").pack(anchor="w", pady=(12, 0))
-        ttk.Button(self.settings_tab, text="Quit Ultima",
+        ttk.Button(self.settings_tab, text="Quit Utilitech",
                    command=self.destroy).pack(anchor="w", pady=16)
 
     def _build_statusbar(self):
